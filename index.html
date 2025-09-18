@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #77a5f8 0%, #9969e7 100%);
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            margin: 20px;
+        }
+
+        .form-title {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #77a5f8;
+            box-shadow: 0 0 0 3px rgba(119, 165, 248, 0.1);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #aaa;
+        }
+
+        .gender-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gender-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .gender-option input[type="radio"] {
+            accent-color: #77a5f8;
+            cursor: pointer;
+        }
+
+        .gender-option label {
+            color: #555;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #77a5f8 0%, #9969e7 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(119, 165, 248, 0.3);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 576px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+
+        /* Animation for invalid fields */
+        .form-control:invalid:not(:placeholder-shown) {
+            border-color: #ff4b4b;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes success {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(119, 165, 248, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(119, 165, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(119, 165, 248, 0); }
+        }
+
+        /* Apply animations to elements */
+        .container {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .form-control:focus {
+            animation: pulse 1.5s infinite;
+        }
+
+        .btn-register:hover {
+            animation: float 2s infinite ease-in-out;
+        }
+
+        .form-group {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        /* Stagger the form group animations */
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(6) { animation-delay: 0.6s; }
+
+        .invalid-feedback {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .success {
+            animation: success 0.3s ease-in-out;
+        }
+
+        /* Animated background */
+        body {
+            background: linear-gradient(-45deg, #77a5f8, #9969e7, #6c63ff, #5d54e6);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Input field animations */
+        .form-control {
+            transition: all 0.3s ease;
+        }
+
+        .form-control:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Gender options animation */
+        .gender-option {
+            transition: all 0.3s ease;
+        }
+
+        .gender-option:hover {
+            transform: scale(1.05);
+        }
+
+        .gender-option input[type="radio"]:checked + label {
+            animation: success 0.3s ease-in-out;
+        }
+
+        /* Progress bar styles */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #77a5f8, #9969e7);
+            transition: width 0.5s ease;
+        }
+
+        /* Form title animation */
+        .form-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .form-title::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #77a5f8, #9969e7);
+            animation: titleLine 1s ease-out forwards;
+        }
+
+        @keyframes titleLine {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Success checkmark animation */
+        @keyframes checkmark {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .is-valid::after {
+            animation: checkmark 0.3s ease-in-out forwards;
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            height: 4px;
+            margin-top: 8px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak {
+            background: #ff4b4b;
+            width: 30%;
+        }
+
+        .strength-medium {
+            background: #ffd700;
+            width: 60%;
+        }
+
+        .strength-strong {
+            background: #2ecc71;
+            width: 100%;
+        }
+
+        /* Show/Hide password button */
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #777;
+            padding: 5px;
+        }
+
+        .password-toggle:hover {
+            color: #333;
+        }
+
+        /* Form group with relative positioning for password toggle */
+        .form-group {
+            position: relative;
+        }
+
+        /* Real-time validation styles */
+        .form-control.is-typing {
+            border-color: #ffd700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        /* Success state with checkmark */
+        .form-group.is-valid::after {
+            content: '✓';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        /* Loading indicator for async validation */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .loading::after {
+            content: '↻';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #77a5f8;
+            animation: rotate 1s linear infinite;
+        }
+
+        /* Tooltip styles */
+        .tooltip {
+            position: absolute;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tooltip.show {
+            opacity: 1;
+        }
+
+        /* Form field focus effect */
+        .form-control:focus {
+            transform: translateY(-1px);
+            transition: transform 0.2s ease;
+        }
+
+        /* Success message styles */
+        .success-message {
+            display: none;
+            text-align: center;
+            color: #2ecc71;
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 6px;
+            background: rgba(46, 204, 113, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="form-title">Registration</h2>
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <form class="needs-validation" novalidate>
+            <div class="row">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" placeholder="Enter your name" required>
+                    <div class="invalid-feedback">
+                        Please enter your name.
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" placeholder="Enter your username" required>
+                    <div class="invalid-feedback">
+                        Please choose a username.
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" placeholder="Enter your email" required>
+                    <div class="invalid-feedback">
+                        Please enter a valid email address.
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" placeholder="Enter your number" pattern="[0-9]{10}" required>
+                    <div class="invalid-feedback">
+                        Please enter a valid 10-digit phone number.
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" placeholder="Enter your password" required>
+                    <button type="button" class="password-toggle">👁️</button>
+                    <div class="password-strength"></div>
+                    <div class="invalid-feedback">
+                        Please enter a password.
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" placeholder="Confirm your password" required>
+                    <button type="button" class="password-toggle">👁️</button>
+                    <div class="invalid-feedback">
+                        Please confirm your password.
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Gender</label>
+                <div class="gender-group">
+                    <div class="gender-option">
+                        <input type="radio" id="male" name="gender" value="male" required>
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="gender-option">
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                    </div>
+                    <div class="gender-option">
+                        <input type="radio" id="prefer-not" name="gender" value="prefer-not">
+                        <label for="prefer-not">Prefer not to say</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-register">Register</button>
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Get the form element
+        const registrationForm = document.querySelector('.needs-validation');
+        
+        // Progress bar functionality
+        function updateProgress() {
+            const inputs = registrationForm.querySelectorAll('input[required]');
+            const totalInputs = inputs.length;
+            let filledInputs = 0;
+            
+            inputs.forEach(input => {
+                if (input.type === 'radio') {
+                    if (document.querySelector(`input[name="${input.name}"]:checked`)) {
+                        filledInputs++;
+                    }
+                } else if (input.value.trim() !== '') {
+                    filledInputs++;
+                }
+            });
+            
+            const progress = (filledInputs / totalInputs) * 100;
+            document.querySelector('.progress').style.width = `${progress}%`;
+        }
+        
+        // Function to check password strength
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+            return strength;
+        }
+
+        // Function to update password strength indicator
+        function updatePasswordStrength(password) {
+            const strengthBar = document.querySelector('.password-strength');
+            const strength = checkPasswordStrength(password);
+            
+            strengthBar.className = 'password-strength';
+            if (strength === 0) strengthBar.style.width = '0';
+            else if (strength <= 2) strengthBar.classList.add('strength-weak');
+            else if (strength === 3) strengthBar.classList.add('strength-medium');
+            else strengthBar.classList.add('strength-strong');
+        }
+
+        // Show/Hide password toggle
+        const toggleButtons = document.querySelectorAll('.password-toggle');
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const input = button.previousElementSibling;
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    button.textContent = '👁️‍🗨️';
+                } else {
+                    input.type = 'password';
+                    button.textContent = '👁️';
+                }
+            });
+        });
+
+        // Real-time validation
+        const formInputs = document.querySelectorAll('.form-control');
+        formInputs.forEach(input => {
+            input.addEventListener('input', updateProgress);
+            input.addEventListener('focus', () => {
+                input.classList.add('is-typing');
+            });
+
+            input.addEventListener('blur', () => {
+                input.classList.remove('is-typing');
+                if (input.checkValidity()) {
+                    input.parentElement.classList.add('is-valid');
+                } else {
+                    input.parentElement.classList.remove('is-valid');
+                }
+            });
+
+            if (input.type === 'email') {
+                input.addEventListener('input', () => {
+                    if (input.value.includes('@')) {
+                        input.parentElement.classList.add('loading');
+                        // Simulate email validation delay
+                        setTimeout(() => {
+                            input.parentElement.classList.remove('loading');
+                            if (input.checkValidity()) {
+                                input.parentElement.classList.add('is-valid');
+                            }
+                        }, 800);
+                    }
+                });
+            }
+        });
+
+        // Password validation and matching
+        const passwordInputs = document.querySelectorAll('input[type="password"]');
+        const passwordInput = passwordInputs[0];
+        const confirmPasswordInput = passwordInputs[1];
+
+        passwordInput.addEventListener('input', () => {
+            updatePasswordStrength(passwordInput.value);
+        });
+
+        passwordInputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (passwordInput.value === confirmPasswordInput.value) {
+                    confirmPasswordInput.setCustomValidity('');
+                    if (passwordInput.value !== '') {
+                        confirmPasswordInput.parentElement.classList.add('is-valid');
+                    }
+                } else {
+                    confirmPasswordInput.setCustomValidity('Passwords do not match');
+                    confirmPasswordInput.parentElement.classList.remove('is-valid');
+                }
+            });
+        });
+
+        // Form submission
+        registrationForm.addEventListener('submit', function (event) {
+            if (!registrationForm.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            } else {
+                event.preventDefault(); // Prevent actual submission for this demo
+                const successMessage = document.createElement('div');
+                successMessage.className = 'success-message';
+                successMessage.textContent = 'Registration successful! Welcome aboard! 🎉';
+                registrationForm.appendChild(successMessage);
+                successMessage.style.display = 'block';
+                
+                // Celebrate with confetti effect
+                createConfetti();
+                
+                // Simulate loading state
+                const button = registrationForm.querySelector('.btn-register');
+                button.textContent = 'Processing...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    button.textContent = 'Success!';
+                    button.style.backgroundColor = '#2ecc71';
+                }, 1500);
+            }
+            
+            registrationForm.classList.add('was-validated');
+        });
+
+        // Add tooltips for password requirements
+        passwordInput.addEventListener('focus', () => {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = 'Password must contain at least 8 characters, including uppercase, lowercase, number, and special character';
+            passwordInput.parentElement.appendChild(tooltip);
+            setTimeout(() => tooltip.classList.add('show'), 100);
+        });
+
+        passwordInput.addEventListener('blur', () => {
+            const tooltip = passwordInput.parentElement.querySelector('.tooltip');
+            if (tooltip) {
+                tooltip.remove();
+            }
+        });
+
+        // Confetti animation
+        function createConfetti() {
+            const confettiCount = 100;
+            const container = document.body;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                const randomColor = `hsl(${Math.random() * 360}deg, 100%, 70%)`;
+                const randomLeft = Math.random() * 100;
+                const randomDelay = Math.random() * 3;
+                
+                confetti.style.cssText = `
+                    position: fixed;
+                    top: -10px;
+                    left: ${randomLeft}vw;
+                    width: 10px;
+                    height: 10px;
+                    background-color: ${randomColor};
+                    transform: rotate(${Math.random() * 360}deg);
+                    animation: confettiFall 3s linear ${randomDelay}s;
+                `;
+                
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Add confetti animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const form = document.querySelector('form');
+        const inputs = form.querySelectorAll('input');
+        const submitButton = form.querySelector('.btn-register');
+
+        // Form validation and submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (form.checkValidity()) {
+                // Show loading state
+                submitButton.textContent = 'Registering...';
+                submitButton.style.opacity = '0.7';
+                submitButton.disabled = true;
+                
+                // Simulate registration process
+                setTimeout(() => {
+                    // Show success state
+                    submitButton.textContent = 'Successfully Registered!';
+                    submitButton.style.opacity = '1';
+                    submitButton.style.background = 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)';
+                    form.classList.add('success');
+                    
+                    // Reset form after delay
+                    setTimeout(() => {
+                        form.reset();
+                        submitButton.textContent = 'Register';
+                        submitButton.style.background = 'linear-gradient(135deg, #77a5f8 0%, #9969e7 100%)';
+                        submitButton.disabled = false;
+                        form.classList.remove('success');
+                    }, 2000);
+                }, 1500);
+            }
+        });
+
+        // Password confirmation validation
+        const password = form.querySelector('input[type="password"]');
+        const confirmPassword = form.querySelectorAll('input[type="password"]')[1];
+
+        confirmPassword.addEventListener('input', function() {
+            if (this.value !== password.value) {
+                this.setCustomValidity('Passwords do not match');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+
+        // Real-time validation feedback
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.checkValidity()) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else {
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
